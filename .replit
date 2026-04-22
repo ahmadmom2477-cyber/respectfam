@@ -1,0 +1,41 @@
+modules = ["nodejs-24", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 25538
+externalPort = 3000
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+ADMIN_EMAILS = "3X51HB@gmail.com"
+APIFY_API_TOKENS = "apify_api_0nMPDK1V9jOzoR8DZzsLFHWb5OWIcZ2TXRRW,apify_api_P9uhLwGFgijF2QQwi3mq0e2AXRnsJ10Tv4e4,apify_api_2lLPnXuqIfZzeNQBU7atyK7FI5slO33vrYGB,apify_api_raE6zd8I4btrxU7E1Jy3bBTvaHLfHg3G4wI7"
